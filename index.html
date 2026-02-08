@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hug Day</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#fafafa;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:system-ui, Arial;
+  overflow:hidden;
+}
+
+/* Wrapper layers */
+.layer{
+  position:fixed;
+  background:linear-gradient(135deg,#e8cfc4,#d9b6a3);
+  transition:all 2.2s ease;
+  z-index:1;
+}
+
+.top{ top:-50%; left:0; width:100%; height:50%; }
+.bottom{ bottom:-50%; left:0; width:100%; height:50%; }
+.left{ left:-50%; top:0; width:50%; height:100%; }
+.right{ right:-50%; top:0; width:50%; height:100%; }
+
+/* Active hug */
+.hug .top{ top:0; }
+.hug .bottom{ bottom:0; }
+.hug .left{ left:0; }
+.hug .right{ right:0; }
+
+/* Content */
+.content{
+  position:relative;
+  z-index:5;
+  text-align:center;
+  max-width:320px;
+}
+
+h2{
+  margin-bottom:14px;
+  color:#3a2a22;
+}
+
+p{
+  min-height:90px;
+  font-size:17px;
+  line-height:1.6;
+  color:#3a2a22;
+}
+
+/* Button */
+button{
+  margin-top:18px;
+  padding:12px 34px;
+  background:#3a2a22;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="layer top"></div>
+<div class="layer bottom"></div>
+<div class="layer left"></div>
+<div class="layer right"></div>
+
+<div class="content">
+  <h2>Happy Hug Day</h2>
+  <p id="text"></p>
+  <button onclick="hug()">Hold Me</button>
+</div>
+
+<script>
+const lines = [
+  "A hug doesn’t need arms.",
+  "It needs presence.",
+  "",
+  "So I wrapped this moment around you,",
+  "from every side,",
+  "until it feels a little safer.",
+  "",
+  "Stay here for a second.",
+  "Happy Hug Day."
+];
+
+let i = 0;
+
+function hug(){
+  document.body.classList.add("hug");
+  write();
+}
+
+function write(){
+  if(i < lines.length){
+    document.getElementById("text").innerText += lines[i] + "\n";
+    i++;
+    setTimeout(write, 900);
+  }
+}
+</script>
+
+</body>
+</html>
